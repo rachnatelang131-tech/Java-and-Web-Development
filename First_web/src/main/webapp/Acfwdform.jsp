@@ -10,9 +10,9 @@
 
 <form action="Acfwd1.jsp">
 
-Name: <input type="text" name="uname"> <br><br>
-Age: <input type="text" name="uage"> <br><br>
-School: <input type="text" name="uschool"> <br><br>
+Name - <input type="text" name="uname"> <br><br>
+Age - <input type="text" name="uage"> <br><br>
+School - <input type="text" name="uschool"> <br><br>
 
 <button type="submit">Click</button>
 
