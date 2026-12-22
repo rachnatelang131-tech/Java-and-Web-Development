@@ -24,37 +24,34 @@ public class Main1 {
         m1.setSalary(560000);
 
         Configuration cfg = new Configuration();
-        cfg.configure("hibernate.cfg.xml");
+        cfg.configure();
+
         cfg.addAnnotatedClass(Manager.class);
+
+        SessionFactory sf = cfg.buildSessionFactory();
+
+        Session s = sf.openSession();
+
+        Transaction t = s.beginTransaction();
+
+        s.saveOrUpdate(m);
+        s.saveOrUpdate(m1);
+        s.update(m);
+        s.update(m1);
+        // s.delete(m1);
         
-        SessionFactory factory = cfg.buildSessionFactory();
+        Manager mm = s.get(Manager.class, 110);
+        System.out.println(mm);
+        
+        Manager mm1 = s.get(Manager.class, 111);
+        System.out.println(mm1);
 
-        Session session = factory.openSession();
+        t.commit();
 
-        Transaction tx = session.beginTransaction();
+        s.close();
+        sf.close();
 
-        try {
+        System.out.println("Data saved successfully!");
 
-            session.save(m);
-            session.save(m1);
-
-            tx.commit();
-
-            System.out.println("Data inserted successfully!");
-
-        } catch (Exception e) {
-
-            if (tx != null) {
-                tx.rollback();
-            }
-
-            e.printStackTrace();
-
-        } finally {
-
-            session.close();
-            factory.close();
-
-        }
     }
 }
