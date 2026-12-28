@@ -10,18 +10,13 @@ import org.hibernate.cfg.Configuration;
 public class Main2 {
 
     public static void main(String[] args) {
-
         Scanner sc = new Scanner(System.in);
 
         Configuration cfg = new Configuration();
         cfg.configure();
-        
         cfg.addAnnotatedClass(User.class);
-
         SessionFactory sf = cfg.buildSessionFactory();
-
         Session s = sf.openSession();
-
         Transaction t = s.beginTransaction();
 
         for (int i = 1; i <= 5; i++) {
@@ -35,7 +30,7 @@ public class Main2 {
             System.out.println("Enter Password:");
             u.setPassword(sc.next());
             s.save(u);
-            System.out.println("User " + i + " added successfully!");
+            System.out.println("User " + i + " added successfully.....");
         }
 
         t.commit();
@@ -44,7 +39,7 @@ public class Main2 {
         sf.close();
         sc.close();
 
-        System.out.println("All 5 Users inserted successfully!");
+        System.out.println("All 5 Users inserted successfully....");
 
     }
 }
