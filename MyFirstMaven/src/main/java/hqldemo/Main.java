@@ -20,7 +20,7 @@ public class Main {
         t2.setId(118);
         t2.setName("Rohan");
         t2.setAddress("Delhi");
-        t2.setSalary(23000.123);
+        t2.setSalary(73000.123);
 
         Session s = new Configuration()
                 .configure()
