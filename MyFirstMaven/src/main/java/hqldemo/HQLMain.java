@@ -55,9 +55,28 @@ public class HQLMain {
         Query q7 = s.createQuery("delete from Tester where id = 111");
         int j = q7.executeUpdate();
         System.out.println("Records Deleted: " + j);
+       
+        Query<Long> q8 = s.createQuery("select count(*) from Tester", Long.class);
+        Long count = q8.uniqueResult();
+        System.out.println("Total Records: " + count);
+
+        Query<Double> q9 = s.createQuery("select sum(salary) from Tester", Double.class);
+        Double sum = q9.uniqueResult();
+        System.out.println("Total Salary: " + sum);
+
+        Query<Double> q10 = s.createQuery("select avg(salary) from Tester", Double.class);
+        Double avg = q10.uniqueResult();
+        System.out.println("Average Salary: " + avg);
+
+        Query<Double> q11 = s.createQuery("select max(salary) from Tester", Double.class);
+        Double max = q11.uniqueResult();
+        System.out.println("Maximum Salary: " + max);
+
+        Query<Double> q12 = s.createQuery("select min(salary) from Tester", Double.class);
+        Double min = q12.uniqueResult();
+        System.out.println("Minimum Salary: " + min);
 
         t.commit();
-
         s.close();
     }
 }
